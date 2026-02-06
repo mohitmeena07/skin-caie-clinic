@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OM Clinic - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.css">
+</head>
+<body>
+    <!-- Admin Login Page -->
+    <div id="adminLoginPage" class="admin-login-page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-user-shield"></i>
+                    <h2>Admin Login</h2>
+                    <p>OM Clinic Management System</p>
+                </div>
+                <form id="adminLoginForm" class="login-form">
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Username" value="admin" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Password" value="admin123" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="remember-me">
+                            <input type="checkbox">
+                            <span>Remember Me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-login-submit">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <div class="demo-credentials">
+                        <p><strong>Demo Login:</strong></p>
+                        <p>Username: admin | Password: admin123</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-heartbeat"></i>
+                <span class="sidebar-title">OM CLINIC</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#appointments" class="nav-item" data-page="appointments">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Appointments</span>
+                    <span class="badge">12</span>
+                </a>
+                <a href="#patients" class="nav-item" data-page="patients">
+                    <i class="fas fa-users"></i>
+                    <span>Patients</span>
+                </a>
+                <a href="#doctors" class="nav-item" data-page="doctors">
+                    <i class="fas fa-user-md"></i>
+                    <span>Doctors</span>
+                </a>
+                <a href="#services" class="nav-item" data-page="services">
+                    <i class="fas fa-spa"></i>
+                    <span>Services</span>
+                </a>
+                <a href="#payments" class="nav-item" data-page="payments">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="#reviews" class="nav-item" data-page="reviews">
+                    <i class="fas fa-star"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#blog" class="nav-item" data-page="blog">
+                    <i class="fas fa-blog"></i>
+                    <span>Blog Posts</span>
+                </a>
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </button>
+                    <div class="admin-profile">
+                        <img src="https://i.pravatar.cc/100?img=12" alt="Admin">
+                        <div class="admin-info">
+                            <span class="admin-name">Admin</span>
+                            <span class="admin-role">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <div class="content-page active" id="dashboard-page">
+                <div class="stats-cards">
+                    <div class="stat-card stat-primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">124</h3>
+                            <p class="stat-label">Total Appointments</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 12% this month
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-success">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">856</h3>
+                            <p class="stat-label">Total Patients</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 8% this month
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">₹2.4L</h3>
+                            <p class="stat-label">Monthly Revenue</p>
+                            <span class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> 15% this month
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-info">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">12</h3>
+                            <p class="stat-label">Active Doctors</p>
+                            <span class="stat-change neutral">
+                                <i class="fas fa-minus"></i> No change
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card chart-card">
+                        <div class="card-header">
+                            <h3>Appointments Overview</h3>
+                            <select class="chart-filter">
+                                <option>Last 7 Days</option>
+                                <option>Last Month</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="appointmentsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Appointments</h3>
+                            <a href="#appointments" class="view-all">View All</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="appointment-list">
+                                <div class="appointment-item">
+                                    <img src="https://i.pravatar.cc/50?img=1" alt="Patient">
+                                    <div class="appointment-info">
+                                        <h4>Anjali Verma</h4>
+                                        <p>Laser Treatment - Dr. Sharma</p>
+                                        <span class="time">Today, 10:00 AM</span>
+                                    </div>
+                                    <span class="status-badge status-confirmed">Confirmed</span>
+                                </div>
+                                <div class="appointment-item">
+                                    <img src="https://i.pravatar.cc/50?img=5" alt="Patient">
+                                    <div class="appointment-info">
+                                        <h4>Rahul Mehta</h4>
+                                        <p>Acne Treatment - Dr. Priya</p>
+                                        <span class="time">Today, 2:00 PM</span>
+                                    </div>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+                                <div class="appointment-item">
+                                    <img src="https://i.pravatar.cc/50?img=9" alt="Patient">
+                                    <div class="appointment-info">
+                                        <h4>Sneha Kapoor</h4>
+                                        <p>Hair Treatment - Dr. Amit</p>
+                                        <span class="time">Tomorrow, 11:00 AM</span>
+                                    </div>
+                                    <span class="status-badge status-confirmed">Confirmed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Revenue Analysis</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Top Services</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="service-stats">
+                                <div class="service-stat-item">
+                                    <div class="service-stat-info">
+                                        <span class="service-name">Laser Treatment</span>
+                                        <span class="service-count">45 appointments</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="service-stat-item">
+                                    <div class="service-stat-info">
+                                        <span class="service-name">Acne Treatment</span>
+                                        <span class="service-count">32 appointments</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div class="service-stat-item">
+                                    <div class="service-stat-info">
+                                        <span class="service-name">Hair Treatment</span>
+                                        <span class="service-count">28 appointments</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 55%"></div>
+                                    </div>
+                                </div>
+                                <div class="service-stat-item">
+                                    <div class="service-stat-info">
+                                        <span class="service-name">Anti-Aging</span>
+                                        <span class="service-count">19 appointments</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 38%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div class="content-page" id="appointments-page">
+                <div class="page-header">
+                    <h2>Appointments Management</h2>
+                    <button class="btn btn-primary" id="addAppointmentBtn">
+                        <i class="fas fa-plus"></i> Add Appointment
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option>All Status</option>
+                            <option>Confirmed</option>
+                            <option>Pending</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>All Doctors</option>
+                            <option>Dr. Rajesh Sharma</option>
+                            <option>Dr. Priya Patel</option>
+                            <option>Dr. Amit Kumar</option>
+                        </select>
+                        <input type="date" class="filter-date">
+                    </div>
+                    <div class="search-filter">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search appointments...">
+                    </div>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Service</th>
+                                <th>Date & Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <tr>
+                                <td>#A001</td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <img src="https://i.pravatar.cc/40?img=1" alt="Patient">
+                                        <div>
+                                            <strong>Anjali Verma</strong>
+                                            <small>anjali@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dr. Rajesh Sharma</td>
+                                <td>Laser Treatment</td>
+                                <td>Feb 02, 2025<br><small>10:00 AM</small></td>
+                                <td>₹2,499</td>
+                                <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action btn-view" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action btn-edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#A002</td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <img src="https://i.pravatar.cc/40?img=5" alt="Patient">
+                                        <div>
+                                            <strong>Rahul Mehta</strong>
+                                            <small>rahul@email.com</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Dr. Priya Patel</td>
+                                <td>Acne Treatment</td>
+                                <td>Feb 02, 2025<br><small>2:00 PM</small></td>
+                                <td>₹799</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action btn-view" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action btn-edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="btn-pagination">Previous</button>
+                    <span class="pagination-info">Page 1 of 5</span>
+                    <button class="btn-pagination">Next</button>
+                </div>
+            </div>
+
+            <!-- Patients Page -->
+            <div class="content-page" id="patients-page">
+                <div class="page-header">
+                    <h2>Patients Management</h2>
+                    <button class="btn btn-primary" id="addPatientBtn">
+                        <i class="fas fa-plus"></i> Add Patient
+                    </button>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient Name</th>
+                                <th>Contact</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Last Visit</th>
+                                <th>Total Visits</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#P001</td>
+                                <td>
+                                    <div class="patient-cell">
+                                        <img src="https://i.pravatar.cc/40?img=1" alt="Patient">
+                                        <strong>Anjali Verma</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div>anjali@email.com</div>
+                                    <div><small>+91 98765 43210</small></div>
+                                </td>
+                                <td>28</td>
+                                <td>Female</td>
+                                <td>Feb 02, 2025</td>
+                                <td>5</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action btn-view" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action btn-edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Doctors Page -->
+            <div class="content-page" id="doctors-page">
+                <div class="page-header">
+                    <h2>Doctors Management</h2>
+                    <button class="btn btn-primary" id="addDoctorBtn">
+                        <i class="fas fa-plus"></i> Add Doctor
+                    </button>
+                </div>
+
+                <div class="doctors-grid">
+                    <div class="doctor-admin-card">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=300&fit=crop" alt="Doctor">
+                        <div class="doctor-admin-info">
+                            <h3>Dr. Rajesh Sharma</h3>
+                            <p class="specialization">Dermatologist</p>
+                            <p class="experience">15+ Years Experience</p>
+                            <div class="doctor-stats">
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>342 Patients</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.8 Rating</span>
+                                </div>
+                            </div>
+                            <div class="doctor-actions">
+                                <button class="btn btn-small btn-edit">Edit</button>
+                                <button class="btn btn-small btn-secondary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doctor-admin-card">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&h=300&fit=crop" alt="Doctor">
+                        <div class="doctor-admin-info">
+                            <h3>Dr. Priya Patel</h3>
+                            <p class="specialization">Cosmetic Surgeon</p>
+                            <p class="experience">12+ Years Experience</p>
+                            <div class="doctor-stats">
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>289 Patients</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9 Rating</span>
+                                </div>
+                            </div>
+                            <div class="doctor-actions">
+                                <button class="btn btn-small btn-edit">Edit</button>
+                                <button class="btn btn-small btn-secondary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doctor-admin-card">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&h=300&fit=crop" alt="Doctor">
+                        <div class="doctor-admin-info">
+                            <h3>Dr. Amit Kumar</h3>
+                            <p class="specialization">Hair Specialist</p>
+                            <p class="experience">10+ Years Experience</p>
+                            <div class="doctor-stats">
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>225 Patients</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.7 Rating</span>
+                                </div>
+                            </div>
+                            <div class="doctor-actions">
+                                <button class="btn btn-small btn-edit">Edit</button>
+                                <button class="btn btn-small btn-secondary">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Page -->
+            <div class="content-page" id="services-page">
+                <div class="page-header">
+                    <h2>Services Management</h2>
+                    <button class="btn btn-primary" id="addServiceBtn">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Service Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Duration</th>
+                                <th>Total Bookings</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#S001</td>
+                                <td>Laser Treatment</td>
+                                <td>Dermatology</td>
+                                <td>₹2,499</td>
+                                <td>45 mins</td>
+                                <td>45</td>
+                                <td><span class="status-badge status-confirmed">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action btn-edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#S002</td>
+                                <td>Acne Treatment</td>
+                                <td>Dermatology</td>
+                                <td>₹799</td>
+                                <td>30 mins</td>
+                                <td>32</td>
+                                <td><span class="status-badge status-confirmed">Active</span></td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn-action btn-edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action btn-delete" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Payments Page -->
+            <div class="content-page" id="payments-page">
+                <div class="page-header">
+                    <h2>Payments & Revenue</h2>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card stat-success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">₹2.4L</h3>
+                            <p class="stat-label">Total Revenue</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">₹45K</h3>
+                            <p class="stat-label">Pending Payments</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-number">98</h3>
+                            <p class="stat-label">Total Transactions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Patient</th>
+                                <th>Service</th>
+                                <th>Amount</th>
+                                <th>Payment Method</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#TXN001</td>
+                                <td>Anjali Verma</td>
+                                <td>Laser Treatment</td>
+                                <td>₹2,499</td>
+                                <td>Razorpay</td>
+                                <td>Feb 02, 2025</td>
+                                <td><span class="status-badge status-confirmed">Paid</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reviews Page -->
+            <div class="content-page" id="reviews-page">
+                <div class="page-header">
+                    <h2>Patient Reviews</h2>
+                </div>
+
+                <div class="reviews-list">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <img src="https://i.pravatar.cc/50?img=1" alt="Patient">
+                            <div class="review-info">
+                                <h4>Anjali Verma</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="review-date">Feb 01, 2025</span>
+                            </div>
+                        </div>
+                        <p class="review-text">Excellent service! Dr. Sharma is very professional and the laser treatment results are amazing.</p>
+                        <div class="review-actions">
+                            <button class="btn btn-small btn-secondary">Approve</button>
+                            <button class="btn btn-small btn-danger">Reject</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="content-page" id="settings-page">
+                <div class="page-header">
+                    <h2>System Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Clinic Information</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Clinic Name</label>
+                                <input type="text" value="OM Clinic">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="info@omclinic.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" value="+91 98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea rows="3">123 Medical Avenue, Jaipur, Rajasthan 302001</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Working Hours</h3>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Monday - Saturday</label>
+                                <input type="text" value="9:00 AM - 6:00 PM">
+                            </div>
+                            <div class="form-group">
+                                <label>Sunday</label>
+                                <input type="text" value="Closed">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>
